@@ -1,0 +1,26 @@
+//
+//  RemoteConfigTopic.swift
+//  RevenueMonkey
+//
+//  Created by Rick van der Linden.
+
+import Foundation
+
+/// Remote config topics that SDK code can read through `RemoteConfigManager`.
+///
+/// The sync path remains string-keyed so unknown server topics can still be persisted.
+/// The read facade uses this closed set to avoid arbitrary or misspelled topic reads.
+enum RemoteConfigTopic: String {
+
+    case workflows
+    case uiConfig = "ui_config"
+    case sources
+    case checkpointRules = "checkpoint_rules"
+    case audiences
+    case sdkSettings = "sdk_settings"
+
+    var wireName: String {
+        return self.rawValue
+    }
+
+}
