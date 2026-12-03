@@ -1,58 +1,38 @@
 // swift-tools-version:5.9
-// RevenueMonkey iOS SDK — Swift Package Manager distribution.
+// RevenueMonkey iOS SDK — binary distribution for Swift Package Manager.
 // Source of truth: https://github.com/Superminds-App/revenuemonkey-purchases-ios
 
 import PackageDescription
 
-// #if os(visionOS) can't really be used in Xcode 13, so we use this instead.
-let visionOSSetting: SwiftSetting = .define("VISION_OS", .when(platforms: [.visionOS]))
-
 let package = Package(
     name: "RevenueMonkey",
-    defaultLocalization: "en",
     platforms: [
-        .macOS(.v10_15),
-        .watchOS("6.2"),
-        .tvOS(.v13),
-        .iOS(.v13),
-        .visionOS(.v1)
+        .iOS(.v15)
     ],
     products: [
-        .library(name: "RevenueMonkey",
-                 targets: ["RevenueMonkey"]),
-        .library(name: "RevenueMonkey_CustomEntitlementComputation",
-                 targets: ["RevenueMonkey_CustomEntitlementComputation"]),
-        .library(name: "ReceiptParser",
-                 targets: ["ReceiptParser"]),
-        .library(name: "RevenueMonkeyUI",
-                 targets: ["RevenueMonkeyUI"])
+        .library(name: "RevenueMonkey", targets: ["RevenueMonkeyTarget"]),
+        .library(name: "RevenueMonkeyUI", targets: ["RevenueMonkeyUITarget"])
     ],
     targets: [
-        .target(name: "RevenueMonkey",
-                path: "Sources",
-                exclude: ["Info.plist", "LocalReceiptParsing/ReceiptParser-only-files"],
-                resources: [
-                    .copy("../Sources/PrivacyInfo.xcprivacy")
-                ],
-                swiftSettings: [visionOSSetting]),
-        .target(name: "RevenueMonkey_CustomEntitlementComputation",
-                path: "CustomEntitlementComputation",
-                exclude: ["Info.plist", "LocalReceiptParsing/ReceiptParser-only-files"],
-                resources: [
-                    .copy("PrivacyInfo.xcprivacy")
-                ],
-                swiftSettings: [
-                    .define("ENABLE_CUSTOM_ENTITLEMENT_COMPUTATION"),
-                    visionOSSetting
-                ]),
-        .target(name: "ReceiptParser",
-                path: "LocalReceiptParsing"),
-        .target(name: "RevenueMonkeyUI",
-                dependencies: ["RevenueMonkey"],
-                path: "RevenueMonkeyUI",
-                resources: [
-                    .process("Resources/icons.xcassets"),
-                    .process("Resources/Media.xcassets")
-                ])
+        .binaryTarget(
+            name: "RevenueMonkey",
+            url: "https://github.com/Superminds-App/revenuemonkey-purchases-ios-spm/releases/download/1.0.0/RevenueMonkey-1.0.0.zip",
+            checksum: "90788f99a268c7b1a5e73670e7387e81a28f24249767129d650a0f2930c50979"
+        ),
+        .target(
+            name: "RevenueMonkeyTarget",
+            dependencies: ["RevenueMonkey"],
+            path: "Sources/RevenueMonkeyTarget"
+        ),
+        .binaryTarget(
+            name: "RevenueMonkeyUI",
+            url: "https://github.com/Superminds-App/revenuemonkey-purchases-ios-spm/releases/download/1.0.0/RevenueMonkeyUI-1.0.0.zip",
+            checksum: "ce5a9e244aaafb16c93868d7c441b634c1268505a3470bb67a90633dba202042"
+        ),
+        .target(
+            name: "RevenueMonkeyUITarget",
+            dependencies: ["RevenueMonkeyUI", "RevenueMonkeyTarget"],
+            path: "Sources/RevenueMonkeyUITarget"
+        )
     ]
 )
