@@ -4,14 +4,12 @@ This repository contains the `Package.swift` and the XCFramework release assets 
 
 ## Install
 
-In Xcode, choose **File → Add Package Dependencies**, enter `https://github.com/Superminds-App/revenuemonkey-purchases-ios-spm`, and pick the exact version `1.0.0`. Add the `RevenueMonkey` product. Add `RevenueMonkeyUI` too if you use paywalls.
+In Xcode, choose **File → Add Package Dependencies**, enter `https://github.com/Superminds-App/RevenueMonkeySwift-Distribution`, and pick the exact version `1.0.0`. Add the `RevenueMonkey` product. Add `RevenueMonkeyUI` too if you use paywalls.
 
 ```swift
-.package(url: "https://github.com/Superminds-App/revenuemonkey-purchases-ios-spm", exact: "1.0.0")
+.package(url: "https://github.com/Superminds-App/RevenueMonkeySwift-Distribution", exact: "1.0.0")
 // Products: "RevenueMonkey" and "RevenueMonkeyUI"
 ```
-
-This repository is private: sign in to GitHub in Xcode with an account that has access.
 
 ```swift
 import RevenueMonkey
